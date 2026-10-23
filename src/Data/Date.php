@@ -1,29 +1,23 @@
 <?php
 
-$createDate = function($y, $m, $d) {
+$createDate = function ($y, $m, $d) {
     $dt = new \DateTime('now', new \DateTimeZone('UTC'));
     $dt->setDate($y, $m + 1, $d);
     $dt->setTime(0, 0, 0, 0);
     return $dt;
 };
 
-$canonicalDateImpl = function($ctor, $y, $m, $d) use (&$canonicalDateImpl, $createDate) {
-
+$canonicalDateImpl = function ($ctor, $y, $m, $d) use ($createDate) {
     $date = $createDate($y, $m - 1, $d);
-    return $ctor
-        ((int)$date->format('Y'))
-        ((int)$date->format('n'))
-        ((int)$date->format('j'));
+    return $ctor((int) $date->format('Y'))((int) $date->format('n'))((int) $date->format('j'));
 };
 
-$calcWeekday = function($y, $m, $d) use (&$calcWeekday, $createDate) {
-
+$calcWeekday = function ($y, $m, $d) use ($createDate) {
     $date = $createDate($y, $m - 1, $d);
-    return (int)$date->format('w'); // 0 (for Sunday) through 6 (for Saturday)
+    return (int) $date->format('w'); // 0 (for Sunday) through 6 (for Saturday)
 };
 
-$calcDiff = function($y1, $m1, $d1, $y2, $m2, $d2) use (&$calcDiff, $createDate) {
-
+$calcDiff = function ($y1, $m1, $d1, $y2, $m2, $d2) use ($createDate) {
     $dt1 = $createDate($y1, $m1 - 1, $d1);
     $dt2 = $createDate($y2, $m2 - 1, $d2);
     // returns diff in milliseconds

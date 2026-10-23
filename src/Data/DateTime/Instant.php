@@ -1,25 +1,20 @@
 <?php
 
-$fromDateTimeImpl = function($y, $mo, $d, $h, $mi, $s, $ms) use (&$fromDateTimeImpl) {
+$fromDateTimeImpl = function ($y, $mo, $d, $h, $mi, $s, $ms) {
     $dt = new \DateTime('now', new \DateTimeZone('UTC'));
     $dt->setDate($y, $mo, $d);
     $dt->setTime($h, $mi, $s, $ms * 1000);
-    return (float)$dt->getTimestamp() * 1000 + (int)$dt->format('v');
+    return (float) $dt->getTimestamp() * 1000 + (int) $dt->format('v');
 };
 
-$toDateTimeImpl = function($ctor, $instant) use (&$toDateTimeImpl) {
+$toDateTimeImpl = function ($ctor, $instant) {
     $seconds = floor($instant / 1000);
-    $ms = $instant - ($seconds * 1000);
-    $dt = new \DateTime("@" . $seconds, new \DateTimeZone('UTC'));
-    
-    return $ctor
-        ((int)$dt->format('Y'))
-        ((int)$dt->format('n'))
-        ((int)$dt->format('j'))
-        ((int)$dt->format('G'))
-        ((int)$dt->format('i'))
-        ((int)$dt->format('s'))
-        ((int)$ms);
+    $ms = $instant - $seconds * 1000;
+    $dt = new \DateTime('@' . $seconds, new \DateTimeZone('UTC'));
+
+    return $ctor((int) $dt->format('Y'))((int) $dt->format('n'))((int) $dt->format('j'))(
+        (int) $dt->format('G'),
+    )((int) $dt->format('i'))((int) $dt->format('s'))((int) $ms);
 };
 
 $exports['fromDateTimeImpl'] = $fromDateTimeImpl;
